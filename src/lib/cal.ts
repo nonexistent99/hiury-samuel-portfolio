@@ -1,3 +1,5 @@
+const DEFAULT_CAL_BOOKING_URL = "https://cal.com/deuxziin-off-6jd2mm/30min";
+
 export function getCalEmbedUrl() {
   const explicitEmbed = process.env.CAL_EMBED_URL?.trim();
 
@@ -5,7 +7,7 @@ export function getCalEmbedUrl() {
     return explicitEmbed;
   }
 
-  const bookingUrl = process.env.NEXT_PUBLIC_CAL_BOOKING_URL?.trim();
+  const bookingUrl = getCalBookingUrl();
 
   if (!bookingUrl) {
     return null;
@@ -25,5 +27,5 @@ export function getCalEmbedUrl() {
 }
 
 export function getCalBookingUrl() {
-  return process.env.NEXT_PUBLIC_CAL_BOOKING_URL?.trim() || null;
+  return process.env.NEXT_PUBLIC_CAL_BOOKING_URL?.trim() || DEFAULT_CAL_BOOKING_URL;
 }
