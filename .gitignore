@@ -6,6 +6,8 @@ artifacts
 .netlify
 .next-dev.log
 .next-dev.err
+.next-dev-*.log
+.next-dev-*.err
 tsconfig.tsbuildinfo
 .env
 .env*.local

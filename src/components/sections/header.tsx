@@ -8,11 +8,7 @@ import { Button } from "@/components/ui/button";
 import { navItems } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-type HeaderProps = {
-  calBookingUrl: string | null;
-};
-
-export function Header({ calBookingUrl }: HeaderProps) {
+export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
@@ -24,7 +20,7 @@ export function Header({ calBookingUrl }: HeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const ctaHref = calBookingUrl ?? "#contato";
+  const ctaHref = "#agendamento";
 
   return (
     <header

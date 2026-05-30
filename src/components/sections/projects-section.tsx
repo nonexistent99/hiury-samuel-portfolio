@@ -1,4 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { Chip } from "@/components/ui/chip";
@@ -12,6 +14,10 @@ const accentClasses = {
   orange: "from-orange-300/22 via-orange-300/8 to-transparent",
   violet: "from-violet-300/24 via-violet-300/8 to-transparent",
 };
+
+function publicAssetExists(src: string) {
+  return existsSync(join(process.cwd(), "public", src.replace(/^\//, "")));
+}
 
 export function ProjectsSection() {
   return (
@@ -76,21 +82,31 @@ export function ProjectsSection() {
 
                 <div
                   className={cn(
-                    "relative min-h-[330px] overflow-hidden rounded-[8px] border border-white/10 bg-black/30 shadow-panel transition-transform duration-500 group-hover:scale-[1.01]",
+                    "relative aspect-[4/3] min-h-0 overflow-hidden rounded-[8px] border border-white/10 bg-black/40 shadow-panel transition-transform duration-500 group-hover:scale-[1.01]",
                     index % 2 === 1 && "lg:order-1",
                   )}
                 >
-                  <SmartImage
-                    src={project.image}
-                    alt={`Showcase visual do projeto ${project.name}`}
-                    fallback={
-                      <ProductMockup
-                        accent={project.accent}
-                        title={project.name}
+                  {publicAssetExists(project.image) ? (
+                    <>
+                      <SmartImage
+                        src={project.image}
+                        alt={`Showcase visual do projeto ${project.name}`}
+                        className="object-contain"
+                        fallback={
+                          <ProductMockup
+                            accent={project.accent}
+                            title={project.name}
+                          />
+                        }
                       />
-                    }
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                    </>
+                  ) : (
+                    <ProductMockup
+                      accent={project.accent}
+                      title={project.name}
+                    />
+                  )}
                 </div>
               </div>
             </article>

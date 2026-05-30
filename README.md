@@ -36,7 +36,7 @@ NEXT_PUBLIC_WHATSAPP_URL=
 ```
 
 - `NEXT_PUBLIC_CAL_BOOKING_URL`: link público de agendamento usado nos botões.
-- `CAL_EMBED_URL`: URL completa do embed do Cal.com, renderizada no contato.
+- `CAL_EMBED_URL`: URL completa do embed do Cal.com, renderizada na seção final de agendamento.
 - `CAL_API_KEY`: chave server-side reservada para integrações futuras. Não é exposta no front-end.
 - `NEXT_PUBLIC_WHATSAPP_URL`: link opcional para o botão "Falar comigo".
 
@@ -45,7 +45,7 @@ NEXT_PUBLIC_WHATSAPP_URL=
 Coloque os assets reais em `public/images`:
 
 ```text
-public/images/hiury-profile.png
+public/images/hiury-portrait.png
 public/images/growthos-showcase.png
 public/images/ehs-showcase.png
 public/images/salonpilot-showcase.png
@@ -66,5 +66,6 @@ src/components/sections/projects-section.tsx
 src/components/sections/experience-section.tsx
 src/components/sections/automation-section.tsx
 src/components/sections/contact-section.tsx
+src/components/CalBookingSection.tsx
 src/components/sections/footer.tsx
 ```

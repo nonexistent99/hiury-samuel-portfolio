@@ -11,9 +11,17 @@ export function getCalEmbedUrl() {
     return null;
   }
 
-  const separator = bookingUrl.includes("?") ? "&" : "?";
+  try {
+    const url = new URL(bookingUrl);
+    url.searchParams.set("embed", "true");
+    url.searchParams.set("theme", "dark");
 
-  return `${bookingUrl}${separator}embed=true`;
+    return url.toString();
+  } catch {
+    const separator = bookingUrl.includes("?") ? "&" : "?";
+
+    return `${bookingUrl}${separator}embed=true&theme=dark`;
+  }
 }
 
 export function getCalBookingUrl() {

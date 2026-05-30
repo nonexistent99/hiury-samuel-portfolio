@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/sections/about-section";
+import { CalBookingSection } from "@/components/CalBookingSection";
 import { AutomationSection } from "@/components/sections/automation-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
@@ -16,18 +17,18 @@ export default function Home() {
 
   return (
     <>
-      <Header calBookingUrl={calBookingUrl} />
+      <Header />
       <main>
-        <HeroSection calBookingUrl={calBookingUrl} />
+        <HeroSection />
         <AboutSection />
         <ExpertiseSection />
         <ProjectsSection />
         <ExperienceSection />
         <AutomationSection />
-        <ContactSection
+        <ContactSection whatsappUrl={whatsappUrl} />
+        <CalBookingSection
           calBookingUrl={calBookingUrl}
           calEmbedUrl={calEmbedUrl}
-          whatsappUrl={whatsappUrl}
         />
       </main>
       <Footer />
